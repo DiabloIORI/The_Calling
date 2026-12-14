@@ -1,6 +1,8 @@
-// for now, only english available - use code above when more come on line
-ACTION_IF (("%sotsc_lang%" STRING_COMPARE_CASE "english" = 0) AND
-           ("%calling_lang%" STRING_COMPARE_CASE "english" = 0)) BEGIN             
+// English and Simplified Chinese compatibility text is available; keep languages matched
+ACTION_IF ((("%sotsc_lang%" STRING_COMPARE_CASE "english" = 0) AND
+            ("%calling_lang%" STRING_COMPARE_CASE "english" = 0)) OR
+           (("%sotsc_lang%" STRING_COMPARE_CASE "schinese" = 0) AND
+            ("%calling_lang%" STRING_COMPARE_CASE "schinese" = 0))) BEGIN             
   OUTER_SET lang_check = 1
 END ELSE BEGIN
   OUTER_SET lang_check = 0  
